@@ -1,0 +1,237 @@
+{
+  "lastVerifiedAt": "2026-12-02",
+  "vendors": {
+    "paddle": {
+      "id": "paddle",
+      "name": "Paddle",
+      "category": "billing_mor",
+      "officialUrl": "https://www.paddle.com/",
+      "pricingUrl": "https://www.paddle.com/pricing",
+      "expectedTokens": [
+        "5%",
+        "$0.50"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "polar": {
+      "id": "polar",
+      "name": "Polar.sh",
+      "category": "billing_mor",
+      "officialUrl": "https://polar.sh/",
+      "pricingUrl": "https://polar.sh/docs/merchant-of-record/fees",
+      "expectedTokens": [
+        "$0.40",
+        "Polar"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "creem": {
+      "id": "creem",
+      "name": "Creem.io",
+      "category": "billing_mor",
+      "officialUrl": "https://www.creem.io/",
+      "pricingUrl": "https://www.creem.io/pricing",
+      "expectedTokens": [
+        "3.9%",
+        "0.40"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "dodo": {
+      "id": "dodo",
+      "name": "Dodo Payments",
+      "category": "billing_mor",
+      "officialUrl": "https://dodopayments.com/",
+      "pricingUrl": "https://dodopayments.com/pricing",
+      "expectedTokens": [
+        "4%",
+        "0.40"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "fastspring": {
+      "id": "fastspring",
+      "name": "FastSpring",
+      "category": "billing_mor",
+      "officialUrl": "https://fastspring.com/",
+      "pricingUrl": "https://fastspring.com/pricing/",
+      "expectedTokens": [
+        "FastSpring"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "stripe_direct": {
+      "id": "stripe_direct",
+      "name": "Stripe Standard Direct",
+      "category": "billing_processor",
+      "officialUrl": "https://stripe.com/",
+      "pricingUrl": "https://stripe.com/pricing",
+      "expectedTokens": [
+        "2.9%",
+        "30"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "stripe_managed": {
+      "id": "stripe_managed",
+      "name": "Stripe Managed Payments (MoR)",
+      "category": "billing_mor",
+      "officialUrl": "https://stripe.com/payments/managed-payments",
+      "pricingUrl": "https://stripe.com/pricing",
+      "expectedTokens": [
+        "Stripe"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "lemon_squeezy_legacy": {
+      "id": "lemon_squeezy_legacy",
+      "name": "Lemon Squeezy (Legacy \u2014 Shutting Down Mar 31, 2027)",
+      "category": "billing_mor",
+      "officialUrl": "https://www.lemonsqueezy.com/",
+      "pricingUrl": "https://www.lemonsqueezy.com/pricing",
+      "expectedTokens": [
+        "Lemon Squeezy"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "gumroad": {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "category": "billing_mor",
+      "officialUrl": "https://gumroad.com/",
+      "pricingUrl": "https://gumroad.com/pricing",
+      "expectedTokens": [
+        "10%"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "firstbase": {
+      "id": "firstbase",
+      "name": "Firstbase",
+      "category": "us_entity",
+      "officialUrl": "https://www.firstbase.io/",
+      "pricingUrl": "https://www.firstbase.io/pricing",
+      "expectedTokens": [
+        "$399",
+        "Firstbase"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "doola": {
+      "id": "doola",
+      "name": "Doola",
+      "category": "us_entity",
+      "officialUrl": "https://www.doola.com/",
+      "pricingUrl": "https://www.doola.com/pricing/",
+      "expectedTokens": [
+        "297",
+        "1,999"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "stripe_atlas": {
+      "id": "stripe_atlas",
+      "name": "Stripe Atlas",
+      "category": "us_entity",
+      "officialUrl": "https://stripe.com/atlas",
+      "pricingUrl": "https://stripe.com/atlas",
+      "expectedTokens": [
+        "500",
+        "Atlas"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "airwallex": {
+      "id": "airwallex",
+      "name": "Airwallex",
+      "category": "treasury_banking",
+      "officialUrl": "https://www.airwallex.com/",
+      "pricingUrl": "https://www.airwallex.com/pricing",
+      "expectedTokens": [
+        "Airwallex",
+        "0.5%"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "wise_business": {
+      "id": "wise_business",
+      "name": "Wise Business",
+      "category": "treasury_banking",
+      "officialUrl": "https://wise.com/business/",
+      "pricingUrl": "https://wise.com/us/pricing/business",
+      "expectedTokens": [
+        "Wise"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "mercury": {
+      "id": "mercury",
+      "name": "Mercury",
+      "category": "treasury_banking",
+      "officialUrl": "https://mercury.com/",
+      "pricingUrl": "https://mercury.com/pricing",
+      "expectedTokens": [
+        "Mercury"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "brex": {
+      "id": "brex",
+      "name": "Brex",
+      "category": "treasury_banking",
+      "officialUrl": "https://www.brex.com/",
+      "pricingUrl": "https://www.brex.com/pricing",
+      "expectedTokens": [
+        "Brex"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "deel": {
+      "id": "deel",
+      "name": "Deel",
+      "category": "hiring_eor",
+      "officialUrl": "https://www.deel.com/",
+      "pricingUrl": "https://www.deel.com/pricing/",
+      "expectedTokens": [
+        "599",
+        "49"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "remote": {
+      "id": "remote",
+      "name": "Remote",
+      "category": "hiring_eor",
+      "officialUrl": "https://remote.com/",
+      "pricingUrl": "https://remote.com/pricing",
+      "expectedTokens": [
+        "599",
+        "29"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "rippling": {
+      "id": "rippling",
+      "name": "Rippling",
+      "category": "hiring_eor",
+      "officialUrl": "https://www.rippling.com/",
+      "pricingUrl": "https://www.rippling.com/pricing",
+      "expectedTokens": [
+        "Rippling"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    },
+    "oyster": {
+      "id": "oyster",
+      "name": "Oyster HR",
+      "category": "hiring_eor",
+      "officialUrl": "https://www.oysterhr.com/",
+      "pricingUrl": "https://www.oysterhr.com/pricing",
+      "expectedTokens": [
+        "699",
+        "29"
+      ],
+      "lastVerifiedAt": "2026-12-02"
+    }
+  }
+}

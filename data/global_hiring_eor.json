@@ -1,0 +1,85 @@
+{
+  "lastVerifiedAt": "2026-12-02",
+  "providers": [
+    {
+      "id": "deel",
+      "vendorId": "deel",
+      "name": "Deel",
+      "shortName": "Deel",
+      "platformBaseMonthlyUSD": 0,
+      "contractorPerSeatMonthlyUSD": 49,
+      "eorPerSeatMonthlyUSD": 599,
+      "corPerSeatMonthlyUSD": 325,
+      "fxConversionPct": 0.008,
+      "includesLegalIndemnity": true,
+      "notes": "EOR from $599/mo flexible month-to-month; Contractor Management $49/mo; Contractor of Record $325/mo."
+    },
+    {
+      "id": "remote",
+      "vendorId": "remote",
+      "name": "Remote",
+      "shortName": "Remote",
+      "platformBaseMonthlyUSD": 0,
+      "contractorPerSeatMonthlyUSD": 29,
+      "eorPerSeatMonthlyUSD": 599,
+      "eorMonthlyBillingUSD": 699,
+      "corPerSeatMonthlyUSD": 325,
+      "fxConversionPct": 0.008,
+      "includesLegalIndemnity": true,
+      "notes": "EOR $599/mo billed annually ($699/mo monthly); Contractor Management from $29/mo; Contractor of Record $325/mo."
+    },
+    {
+      "id": "rippling",
+      "vendorId": "rippling",
+      "name": "Rippling",
+      "shortName": "Rippling",
+      "platformBaseMonthlyUSD": 35,
+      "coreHrisPerSeatMonthlyUSD": 10,
+      "contractorPerSeatMonthlyUSD": 25,
+      "eorPerSeatMonthlyUSD": 499,
+      "corPerSeatMonthlyUSD": 299,
+      "fxConversionPct": 0.01,
+      "includesLegalIndemnity": true,
+      "notes": "Modular HRIS/IT/Payroll stack: $35/mo platform base + ~$10/seat core HRIS + $499/mo EOR add-on."
+    },
+    {
+      "id": "oyster",
+      "vendorId": "oyster",
+      "name": "Oyster HR",
+      "shortName": "Oyster",
+      "platformBaseMonthlyUSD": 0,
+      "contractorPerSeatMonthlyUSD": 29,
+      "eorPerSeatMonthlyUSD": 699,
+      "corPerSeatMonthlyUSD": 325,
+      "fxConversionPct": 0.01,
+      "includesLegalIndemnity": true,
+      "notes": "EOR $699/mo list price (1-month refundable deposit typically required); Global Contractors $29/mo."
+    },
+    {
+      "id": "airwallex_batch",
+      "vendorId": "airwallex",
+      "name": "Airwallex Batch Payouts (Contractors Only)",
+      "shortName": "Airwallex Batch",
+      "platformBaseMonthlyUSD": 0,
+      "contractorPerSeatMonthlyUSD": 0,
+      "eorPerSeatMonthlyUSD": null,
+      "corPerSeatMonthlyUSD": null,
+      "fxConversionPct": 0.005,
+      "includesLegalIndemnity": false,
+      "notes": "$0/seat SaaS fee + ~0.5% FX over interbank via local clearing rails. Best for pure invoice payouts; provides no EOR statutory employment or misclassification protection."
+    },
+    {
+      "id": "wise_batch",
+      "vendorId": "wise_batch",
+      "name": "Wise Business Batch Payouts (Contractors Only)",
+      "shortName": "Wise Batch",
+      "platformBaseMonthlyUSD": 0,
+      "contractorPerSeatMonthlyUSD": 0,
+      "eorPerSeatMonthlyUSD": null,
+      "corPerSeatMonthlyUSD": null,
+      "fxConversionPct": 0.0038,
+      "includesLegalIndemnity": false,
+      "notes": "$0/seat SaaS fee + ~0.38% blended FX conversion (~0.23%+). Lowest cost for pure contractor invoice settlement, but includes no EOR compliance or contracts."
+    }
+  ]
+}
