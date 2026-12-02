@@ -49,11 +49,12 @@
       "shortName": "Oyster",
       "platformBaseMonthlyUSD": 0,
       "contractorPerSeatMonthlyUSD": 29,
-      "eorPerSeatMonthlyUSD": 699,
+      "eorPerSeatMonthlyUSD": 599,
+      "eorMonthlyBillingUSD": 699,
       "corPerSeatMonthlyUSD": 325,
       "fxConversionPct": 0.01,
       "includesLegalIndemnity": true,
-      "notes": "EOR $699/mo list price (1-month refundable deposit typically required); Global Contractors $29/mo."
+      "notes": "EOR $599/mo billed annually ($699/mo monthly; 1-month refundable deposit typically required); Global Contractors $29/mo."
     },
     {
       "id": "airwallex_batch",
