@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   evaluateBillingScenario,
   getJurisdiction,
+  JURISDICTIONS,
 } from '../src/billing-tco';
 import { evaluateTreasuryScenario } from '../src/treasury-fx';
 import { evaluateHiringScenario } from '../src/hiring-eor';
@@ -266,5 +267,19 @@ describe('CFO Fee Audit Ledger & Feature Parity Filters', () => {
     );
     expect(localSettled.usdTreasurySavings24mUSD).toBeGreaterThan(1000);
     expect(usdSettled.usdTreasurySavings24mUSD).toBe(0);
+  });
+
+  it('orders US first and verifies Stripe Managed Payments jurisdiction flags across all 20 countries', () => {
+    expect(JURISDICTIONS[0].code).toBe('US');
+    const supported = ['US', 'GB', 'DE', 'CA', 'AU', 'SG', 'FR', 'NL', 'JP', 'HK', 'PL'];
+    for (const code of supported) {
+      expect(getJurisdiction(code).stripeManagedSupported).toBe(true);
+    }
+    const excluded = ['IN', 'BR', 'MX', 'KR', 'TW', 'MY', 'AE', 'ID', 'VN'];
+    for (const code of excluded) {
+      expect(getJurisdiction(code).stripeManagedSupported).toBe(false);
+    }
+    expect(getJurisdiction('KR').wiseBusinessSupported).toBe(true);
+    expect(getJurisdiction('VN').wiseBusinessSupported).toBe(false);
   });
 });

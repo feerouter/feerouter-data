@@ -2,19 +2,6 @@
   "lastVerifiedAt": "2026-12-02",
   "jurisdictions": [
     {
-      "code": "TW",
-      "slug": "taiwan",
-      "name": "Taiwan",
-      "currency": "TWD",
-      "stripeDirectSupported": false,
-      "stripeManagedSupported": false,
-      "morSupported": true,
-      "usLlcViaFormationSupported": true,
-      "airwallexSupported": true,
-      "wiseBusinessSupported": true,
-      "taxNote": "Taiwan founders cannot open a native Stripe Direct or Stripe Managed Payments account. To bill globally without an MoR, founders form a foreign-owned US LLC (filing mandatory annual IRS Form 5472) or operate via Paddle / Polar / Creem / Dodo. Taiwan personal overseas income above NT$1M triggers reporting; AMT exemption is NT$7.5M."
-    },
-    {
       "code": "US",
       "slug": "united-states",
       "name": "United States",
@@ -26,19 +13,6 @@
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
       "taxNote": "Native access to Stripe Direct, Stripe Managed Payments, Mercury, and Brex without foreign Form 5472 complexity; still must monitor state economic sales tax nexus ($100k or 200 tx thresholds) unless using an MoR."
-    },
-    {
-      "code": "SG",
-      "slug": "singapore",
-      "name": "Singapore",
-      "currency": "SGD",
-      "stripeDirectSupported": true,
-      "stripeManagedSupported": true,
-      "morSupported": true,
-      "usLlcViaFormationSupported": true,
-      "airwallexSupported": true,
-      "wiseBusinessSupported": true,
-      "taxNote": "Both native Stripe SG Direct and Stripe Managed Payments are supported, plus Airwallex SG and Wise Business local SGD accounts."
     },
     {
       "code": "GB",
@@ -90,59 +64,33 @@
       "usLlcViaFormationSupported": true,
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
-      "taxNote": "Native Stripe AU, Airwallex (AU-founded), and Paddle AUD local payouts are all supported."
+      "taxNote": "Native Stripe AU, Stripe Managed Payments, Airwallex (AU-founded), and Paddle AUD local payouts are all supported."
     },
     {
-      "code": "JP",
-      "slug": "japan",
-      "name": "Japan",
-      "currency": "JPY",
+      "code": "SG",
+      "slug": "singapore",
+      "name": "Singapore",
+      "currency": "SGD",
       "stripeDirectSupported": true,
-      "stripeManagedSupported": false,
+      "stripeManagedSupported": true,
       "morSupported": true,
       "usLlcViaFormationSupported": true,
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
-      "taxNote": "Stripe Japan Direct is available locally, whereas Stripe Managed Payments excludes JP. MoR (Paddle/Polar) or US LLC reduces JPY settlement conversion friction for USD pricing."
+      "taxNote": "Both native Stripe SG Direct and Stripe Managed Payments are supported (domestic Singapore B2B GST remains merchant-handled), plus Airwallex SG and Wise Business local SGD accounts."
     },
     {
-      "code": "IN",
-      "slug": "india",
-      "name": "India",
-      "currency": "INR",
+      "code": "FR",
+      "slug": "france",
+      "name": "France",
+      "currency": "EUR",
       "stripeDirectSupported": true,
-      "stripeManagedSupported": false,
-      "morSupported": true,
-      "usLlcViaFormationSupported": true,
-      "airwallexSupported": false,
-      "wiseBusinessSupported": true,
-      "taxNote": "Stripe India operates invite-only for export businesses with strict RBI/FIRC rules, and Stripe Managed Payments is unavailable. Dodo Payments, Paddle, Polar, or a US LLC are the primary clean SaaS billing paths."
-    },
-    {
-      "code": "KR",
-      "slug": "south-korea",
-      "name": "South Korea",
-      "currency": "KRW",
-      "stripeDirectSupported": false,
-      "stripeManagedSupported": false,
-      "morSupported": true,
-      "usLlcViaFormationSupported": true,
-      "airwallexSupported": true,
-      "wiseBusinessSupported": false,
-      "taxNote": "South Korea lacks native Stripe Direct and Stripe Managed Payments. SaaS founders rely on Paddle, Polar, Creem, or a Firstbase/Atlas US LLC."
-    },
-    {
-      "code": "HK",
-      "slug": "hong-kong",
-      "name": "Hong Kong",
-      "currency": "HKD",
-      "stripeDirectSupported": true,
-      "stripeManagedSupported": false,
+      "stripeManagedSupported": true,
       "morSupported": true,
       "usLlcViaFormationSupported": true,
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
-      "taxNote": "Stripe HK Direct + Airwallex HK gives exceptionally strong multi-currency treasury without needing an LLC purely for card acquiring."
+      "taxNote": "Native Stripe FR Direct and Stripe Managed Payments are both supported; SEPA local EUR rails carry $0 payout fees on Paddle and Airwallex."
     },
     {
       "code": "NL",
@@ -158,17 +106,30 @@
       "taxNote": "Supports Stripe NL Direct, Stripe Managed Payments, and SEPA local EUR rails on Paddle/Airwallex/Wise."
     },
     {
-      "code": "FR",
-      "slug": "france",
-      "name": "France",
-      "currency": "EUR",
+      "code": "JP",
+      "slug": "japan",
+      "name": "Japan",
+      "currency": "JPY",
       "stripeDirectSupported": true,
-      "stripeManagedSupported": false,
+      "stripeManagedSupported": true,
       "morSupported": true,
       "usLlcViaFormationSupported": true,
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
-      "taxNote": "Native Stripe FR Direct supported; MoR (Paddle/Polar) avoids global VAT/US sales tax compliance overhead below scale thresholds."
+      "taxNote": "Stripe Japan Direct and Stripe Managed Payments are both supported for Japanese entities (under Managed Payments, Stripe handles cross-border buyer taxes while merchants remain responsible for domestic Japanese Consumption Tax)."
+    },
+    {
+      "code": "HK",
+      "slug": "hong-kong",
+      "name": "Hong Kong",
+      "currency": "HKD",
+      "stripeDirectSupported": true,
+      "stripeManagedSupported": true,
+      "morSupported": true,
+      "usLlcViaFormationSupported": true,
+      "airwallexSupported": true,
+      "wiseBusinessSupported": true,
+      "taxNote": "Stripe HK Direct, Stripe Managed Payments, and Airwallex HK are all supported locally, giving Hong Kong entities strong multi-currency treasury without needing a US LLC."
     },
     {
       "code": "PL",
@@ -182,6 +143,19 @@
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
       "taxNote": "Supports Stripe PL, Stripe Managed Payments, and Wise PLN settlement; USD pricing makes payout FX spread a major cost factor."
+    },
+    {
+      "code": "IN",
+      "slug": "india",
+      "name": "India",
+      "currency": "INR",
+      "stripeDirectSupported": true,
+      "stripeManagedSupported": false,
+      "morSupported": true,
+      "usLlcViaFormationSupported": true,
+      "airwallexSupported": false,
+      "wiseBusinessSupported": true,
+      "taxNote": "Stripe India operates invite-only for export businesses with strict RBI/FIRC rules, and Stripe Managed Payments is unavailable. Dodo Payments, Paddle, Polar, or a US LLC are the primary clean SaaS billing paths."
     },
     {
       "code": "BR",
@@ -207,33 +181,33 @@
       "usLlcViaFormationSupported": true,
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
-      "taxNote": "Stripe MX works locally, while global USD SaaS teams often compare Polar/Paddle vs Wyoming LLC + Stripe US to keep USD balances."
+      "taxNote": "Stripe MX works locally (excluded from Stripe Managed Payments), while global USD SaaS teams often compare Polar/Paddle vs Wyoming LLC + Stripe US to keep USD balances."
     },
     {
-      "code": "ID",
-      "slug": "indonesia",
-      "name": "Indonesia",
-      "currency": "IDR",
+      "code": "KR",
+      "slug": "south-korea",
+      "name": "South Korea",
+      "currency": "KRW",
       "stripeDirectSupported": false,
       "stripeManagedSupported": false,
       "morSupported": true,
       "usLlcViaFormationSupported": true,
-      "airwallexSupported": false,
+      "airwallexSupported": true,
       "wiseBusinessSupported": true,
-      "taxNote": "Indonesia has no native Stripe Direct or Stripe Managed Payments support. Founders must use an MoR (Paddle, Polar, Dodo, Creem) or incorporate a foreign-owned US LLC."
+      "taxNote": "South Korea lacks native Stripe Direct and Stripe Managed Payments. SaaS founders rely on Paddle, Polar, Creem, or a Firstbase/Atlas US LLC."
     },
     {
-      "code": "VN",
-      "slug": "vietnam",
-      "name": "Vietnam",
-      "currency": "VND",
+      "code": "TW",
+      "slug": "taiwan",
+      "name": "Taiwan",
+      "currency": "TWD",
       "stripeDirectSupported": false,
       "stripeManagedSupported": false,
       "morSupported": true,
       "usLlcViaFormationSupported": true,
-      "airwallexSupported": false,
-      "wiseBusinessSupported": false,
-      "taxNote": "Vietnam lacks native Stripe Direct and Stripe Managed Payments. Paddle, Polar, Dodo, or Firstbase/Doola US LLC + Mercury are the primary operational stacks."
+      "airwallexSupported": true,
+      "wiseBusinessSupported": true,
+      "taxNote": "Taiwan founders cannot open a native Stripe Direct or Stripe Managed Payments account. To bill globally without an MoR, founders form a foreign-owned US LLC (filing mandatory annual IRS Form 5472) or operate via Paddle / Polar / Creem / Dodo. Taiwan personal overseas income above NT$1M triggers reporting; AMT exemption is NT$7.5M."
     },
     {
       "code": "MY",
@@ -260,6 +234,32 @@
       "airwallexSupported": true,
       "wiseBusinessSupported": true,
       "taxNote": "Stripe UAE is supported (requires UAE trade license), while Stripe Managed Payments is excluded; indie devs without a Dubai free-zone entity favor MoR or US LLC."
+    },
+    {
+      "code": "ID",
+      "slug": "indonesia",
+      "name": "Indonesia",
+      "currency": "IDR",
+      "stripeDirectSupported": false,
+      "stripeManagedSupported": false,
+      "morSupported": true,
+      "usLlcViaFormationSupported": true,
+      "airwallexSupported": false,
+      "wiseBusinessSupported": true,
+      "taxNote": "Indonesia has no native Stripe Direct or Stripe Managed Payments support. Founders must use an MoR (Paddle, Polar, Dodo, Creem) or incorporate a foreign-owned US LLC."
+    },
+    {
+      "code": "VN",
+      "slug": "vietnam",
+      "name": "Vietnam",
+      "currency": "VND",
+      "stripeDirectSupported": false,
+      "stripeManagedSupported": false,
+      "morSupported": true,
+      "usLlcViaFormationSupported": true,
+      "airwallexSupported": false,
+      "wiseBusinessSupported": false,
+      "taxNote": "Vietnam lacks native Stripe Direct and Stripe Managed Payments. Paddle, Polar, Dodo, or Firstbase/Doola US LLC + Mercury are the primary operational stacks."
     }
   ]
 }

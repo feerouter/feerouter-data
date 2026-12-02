@@ -1,9 +1,12 @@
-# FeeRouter FinOps Data & 24-Month TCO Engine (`@feerouter/finops-data`)
+# FeeRouter FinOps Data & 24-Month TCO Engine
 
 Open, reproducible B2B SaaS financial infrastructure fee tables (`CC-BY-4.0`) paired with a deterministic TypeScript 24-month Total Cost of Ownership (TCO) engine (`MIT`).
 
+> **Consumption Note:** This repository is intentionally marked `"private": true` in `package.json` and is **not** published on npmjs.org. Consume directly via GitHub source (`github.com/feerouter/feerouter-data`) or via the live static JSON & Markdown API endpoints at **[https://feerouter.com/open-data](https://feerouter.com/open-data)**.
+
 - **Live Interactive TCO Router**: https://feerouter.com/
 - **Lemon Squeezy Shutdown Migration Audit (Mar 31, 2027 Cutoff)**: https://feerouter.com/migrate/lemon-squeezy
+- **20-Country Stripe & Tax Eligibility Directory**: https://feerouter.com/jurisdictions
 - **Static JSON API & `llms.txt` Feed**: https://feerouter.com/open-data
 
 ## Why This Exists
@@ -23,7 +26,7 @@ Headline payment processing rate cards (`"2.9% + $0.30"` or `"5% + $0.50"`) rout
 | :--- | :---: | :--- |
 | `data/payment_mor_providers.json` | 9 | Paddle, Polar.sh (4 auto-selected tiers), Creem.io, Dodo Payments, FastSpring, Stripe Direct, Stripe Managed Payments, Legacy Lemon Squeezy (deprecated), Gumroad |
 | `data/us_entity_stacks.json` | 4 | Firstbase Wyoming + Airwallex, Stripe Atlas Delaware (w/ up to $2,500 Yr-1 Stripe credits), doola Starter Wyoming, doola Total Compliance (DE) |
-| `data/founder_jurisdictions.json` | 20 | Jurisdiction eligibility flags (`stripeDirectSupported`, `stripeManagedSupported`, MoR, US LLC, Airwallex, Wise) across TW, US, SG, GB, DE, CA, AU, JP, IN, KR, HK, NL, FR, PL, BR, MX, ID, VN, MY, AE |
+| `data/founder_jurisdictions.json` | 20 | Jurisdiction eligibility flags (`stripeDirectSupported`, `stripeManagedSupported`, MoR, US LLC, Airwallex, Wise) across US, GB, DE, CA, AU, SG, FR, NL, JP, HK, PL, IN, BR, MX, KR, TW, MY, AE, ID, VN |
 | `data/treasury_banking.json` | 5 | Airwallex, Wise Business, Mercury, Brex, Traditional SWIFT Bank |
 | `data/global_hiring_eor.json` | 6 | Deel, Remote, Rippling, Oyster, Airwallex Batch, Wise Batch |
 | `data/vendors.json` | 20 | Canonical vendor registry and verified official pricing URLs (`expectedTokens` for drift detection) |
@@ -34,7 +37,7 @@ Headline payment processing rate cards (`"2.9% + $0.30"` or `"5% + $0.50"`) rout
 import { evaluateBillingScenario, buildFeeAuditRows } from './src/index';
 
 const summary = evaluateBillingScenario({
-  countryCode: 'TW',
+  countryCode: 'SG',
   monthlyRevenueUSD: 25000,
   averageOrderValueUSD: 49,
   internationalSharePct: 75,
@@ -63,7 +66,7 @@ npm test
 Vendor fee tables drift frequently. If you spot a rate change (e.g., Polar tier caps, Delaware/Wyoming statutory fees, Stripe Managed country additions, or EOR seat pricing):
 
 1. Open an issue or Pull Request editing the corresponding `data/*.json` file with a direct link to the official vendor documentation.
-2. Run `npm run audit:pricing` and `npm test` to confirm all 10 unit assertions pass.
+2. Run `npm run audit:pricing` and `npm test` to confirm all 14 unit assertions pass.
 
 ## License
 

@@ -1,6 +1,7 @@
 {
-  "name": "@feerouter/finops-data",
+  "name": "feerouter-data",
   "version": "2026.12.2",
+  "private": true,
   "license": "MIT",
   "type": "module",
   "description": "Open CC-BY-4.0 B2B FinOps fee schedules & 24-month Total Cost of Ownership (TCO) calculation engine for MoRs, Stripe Managed Payments, US LLC formations (Form 5472), multi-currency treasury FX, and EOR payroll.",
