@@ -28,7 +28,7 @@ export function buildFeeAuditRows(ev: BillingRouteEvaluation): AuditLedgerRow[] 
   pushMonthly('Payout Rail & Local FX Spread', b.payoutFxLossUSD);
   pushMonthly('Non-Refundable Refund Drag', b.refundRetentionLossUSD);
   pushMonthly('Self-Managed VAT Compliance', b.selfManagedTaxComplianceMonthlyUSD);
-  pushMonthly('External Affiliate SaaS (Tolt/Rewardful)', b.affiliateSoftwareMonthlyUSD);
+  pushMonthly('Affiliate Program Cost (SaaS / +2% Split)', b.affiliateSoftwareMonthlyUSD);
 
   if (b.entityFormationOrRenewal24mUSD > 0) {
     rows.push({

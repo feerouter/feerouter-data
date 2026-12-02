@@ -73,6 +73,7 @@
       "supportsPayPalSubscriptions": false,
       "supportsLicenseKeys": true,
       "supportsBuiltInAffiliates": true,
+      "builtInAffiliateExtraPct": 0.02,
       "monthlyPlatformFeeUSD": 0,
       "basePercentage": 0.039,
       "baseFixedUSD": 0.40,
@@ -85,8 +86,8 @@
       "payoutMonthlyActiveFeeUSD": 0,
       "payoutVariablePct": 0,
       "refundFeePolicy": "retains_full",
-      "chargebackFeeUSD": 15,
-      "notes": "3.9% + $0.40 baseline MoR rate with built-in license keys and affiliates. ~1.0% FX drag modeled when converting payouts to non-USD local currencies."
+      "chargebackFeeUSD": 25,
+      "notes": "3.9% + $0.40 flat card rate (0% international card surcharge) with built-in license keys. Built-in affiliate splits add +2.0% on referred sales; non-EU payouts cost 1% (min $7/€7)."
     },
     {
       "id": "dodo",

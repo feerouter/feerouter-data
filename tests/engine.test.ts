@@ -250,6 +250,11 @@ describe('CFO Fee Audit Ledger & Feature Parity Filters', () => {
       makeBillingInput({ countryCode: 'US', monthlyRevenueUSD: 20000, includeAffiliateSoftwareCost: true }),
     ).evaluations.find((e) => e.id === 'paddle')!;
     expect(paddleAff.breakdown.affiliateSoftwareMonthlyUSD).toBe(49);
+
+    const creemAff = evaluateBillingScenario(
+      makeBillingInput({ countryCode: 'US', monthlyRevenueUSD: 20000, includeAffiliateSoftwareCost: true }),
+    ).evaluations.find((e) => e.id === 'creem')!;
+    expect(creemAff.breakdown.affiliateSoftwareMonthlyUSD).toBe(100);
   });
 
   it('computes 24m Treasury FX savings on local currency settlement vs USD holding', () => {

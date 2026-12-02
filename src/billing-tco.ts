@@ -28,6 +28,7 @@ interface MorProviderJson {
   supportsPayPalSubscriptions: boolean;
   supportsLicenseKeys: boolean;
   supportsBuiltInAffiliates: boolean;
+  builtInAffiliateExtraPct?: number;
   tiers?: PolarTier[];
   monthlyPlatformFeeUSD: number;
   basePercentage: number;
@@ -79,6 +80,7 @@ export const BREAK_EVEN_CHECKPOINTS_USD = [
 ];
 
 export const EXTERNAL_AFFILIATE_SAAS_MONTHLY_USD = 49;
+export const AFFILIATE_REFERRED_SHARE_ASSUMPTION = 0.25;
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
@@ -178,10 +180,13 @@ function evaluateMorOrProcessor(
       ? estimateSelfManagedAnnualTaxComplianceUSD(mrr)
       : 0;
   const selfManagedTaxMonthly = selfManagedTaxAnnual / 12;
-  const affiliateSoftwareMonthlyUSD =
-    input.includeAffiliateSoftwareCost && !provider.supportsBuiltInAffiliates
+  const affiliateSoftwareMonthlyUSD = input.includeAffiliateSoftwareCost
+    ? !provider.supportsBuiltInAffiliates
       ? EXTERNAL_AFFILIATE_SAAS_MONTHLY_USD
-      : 0;
+      : provider.builtInAffiliateExtraPct
+        ? mrr * AFFILIATE_REFERRED_SHARE_ASSUMPTION * provider.builtInAffiliateExtraPct
+        : 0
+    : 0;
 
   const monthlyFeeTotalUSD =
     grossProcessingFees +
