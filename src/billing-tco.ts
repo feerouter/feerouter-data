@@ -23,6 +23,7 @@ interface MorProviderJson {
   shortName: string;
   modelType: 'mor' | 'processor';
   status: 'active' | 'deprecated';
+  established: boolean;
   globalTaxHandled: boolean;
   supportsPayPalSubscriptions: boolean;
   supportsLicenseKeys: boolean;
@@ -76,6 +77,8 @@ export const US_ENTITY_STACKS = entityStacksData.stacks as UsEntityStackJson[];
 export const BREAK_EVEN_CHECKPOINTS_USD = [
   1000, 2500, 5000, 7500, 10000, 15000, 20000, 30000, 50000, 75000, 100000,
 ];
+
+export const EXTERNAL_AFFILIATE_SAAS_MONTHLY_USD = 49;
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
@@ -175,16 +178,31 @@ function evaluateMorOrProcessor(
       ? estimateSelfManagedAnnualTaxComplianceUSD(mrr)
       : 0;
   const selfManagedTaxMonthly = selfManagedTaxAnnual / 12;
+  const affiliateSoftwareMonthlyUSD =
+    input.includeAffiliateSoftwareCost && !provider.supportsBuiltInAffiliates
+      ? EXTERNAL_AFFILIATE_SAAS_MONTHLY_USD
+      : 0;
 
   const monthlyFeeTotalUSD =
-    grossProcessingFees + refundRetentionLossUSD + payoutFxLossUSD + selfManagedTaxMonthly;
+    grossProcessingFees +
+    refundRetentionLossUSD +
+    payoutFxLossUSD +
+    selfManagedTaxMonthly +
+    affiliateSoftwareMonthlyUSD;
 
-  const year1TotalCostUSD = monthlyFeeTotalUSD * 12;
+  // Lemon Squeezy migrants get a promotional 1.5% MoR fee (2.0% Yr-1 discount) on Stripe Managed Payments
+  let promoDiscount24mUSD = 0;
+  if (provider.id === 'stripe_managed' && Boolean(input.applyLsMigrationPromo)) {
+    promoDiscount24mUSD = mrr * 0.02 * 12;
+    selectedSubTier = 'LS Promo Yr1 (4.4%→6.4%)';
+  }
+
+  const year1TotalCostUSD = Math.max(0, monthlyFeeTotalUSD * 12 - promoDiscount24mUSD);
   const year2TotalCostUSD = monthlyFeeTotalUSD * 12;
   const total24mCostUSD = year1TotalCostUSD + year2TotalCostUSD;
   const gross24m = mrr * 24;
 
-  // Country eligibility check
+  // Country eligibility & founder requirement filters
   let eligible = true;
   let ineligibleReason: string | undefined;
   if (provider.id === 'stripe_direct' && !jurisdiction.stripeDirectSupported) {
@@ -193,6 +211,18 @@ function evaluateMorOrProcessor(
   } else if (provider.id === 'stripe_managed' && !jurisdiction.stripeManagedSupported) {
     eligible = false;
     ineligibleReason = `Stripe Managed Payments excludes ${jurisdiction.name} (restricted country list).`;
+  } else if (input.establishedVendorsOnly && !provider.established) {
+    eligible = false;
+    ineligibleReason =
+      'Filtered: Early-stage MoR excluded when "Established Vendors Only" is enabled.';
+  } else if (input.requirePayPalSubscriptions && !provider.supportsPayPalSubscriptions) {
+    eligible = false;
+    ineligibleReason =
+      'Filtered: Does not support recurring PayPal subscriptions (existing PayPal subscribers churn on migration).';
+  } else if (input.requireLicenseKeys && !provider.supportsLicenseKeys) {
+    eligible = false;
+    ineligibleReason =
+      'Filtered: No native software license key generation or validation API.';
   }
 
   return {
@@ -202,9 +232,13 @@ function evaluateMorOrProcessor(
     shortName: provider.shortName,
     category: provider.modelType,
     status: provider.status,
+    established: provider.established,
     eligible,
     ineligibleReason,
     globalTaxHandled: provider.globalTaxHandled,
+    supportsPayPalSubscriptions: provider.supportsPayPalSubscriptions,
+    supportsLicenseKeys: provider.supportsLicenseKeys,
+    supportsBuiltInAffiliates: provider.supportsBuiltInAffiliates,
     selectedSubTier,
     monthlyTxCount: round2(txCount),
     monthlyFeeTotalUSD: round2(monthlyFeeTotalUSD),
@@ -224,8 +258,10 @@ function evaluateMorOrProcessor(
       payoutFxLossUSD: round2(payoutFxLossUSD),
       refundRetentionLossUSD: round2(refundRetentionLossUSD),
       selfManagedTaxComplianceMonthlyUSD: round2(selfManagedTaxMonthly),
+      affiliateSoftwareMonthlyUSD: round2(affiliateSoftwareMonthlyUSD),
       entityFormationOrRenewal24mUSD: 0,
       atlasCreditsApplied24mUSD: 0,
+      promoDiscount24mUSD: round2(promoDiscount24mUSD),
     },
     notes: provider.notes,
   };
@@ -267,9 +303,16 @@ function evaluateUsEntityStack(
     ? estimateSelfManagedAnnualTaxComplianceUSD(mrr)
     : 0;
   const selfManagedTaxMonthly = selfManagedTaxAnnual / 12;
+  const affiliateSoftwareMonthlyUSD = input.includeAffiliateSoftwareCost
+    ? EXTERNAL_AFFILIATE_SAAS_MONTHLY_USD
+    : 0;
 
   const monthlyOperationalFees =
-    monthlyStripeFees + refundRetentionLossUSD + payoutFxLossUSD + selfManagedTaxMonthly;
+    monthlyStripeFees +
+    refundRetentionLossUSD +
+    payoutFxLossUSD +
+    selfManagedTaxMonthly +
+    affiliateSoftwareMonthlyUSD;
 
   // US domestic founders don't pay foreign-owned Form 5472
   const isForeignFounder = jurisdiction.code !== 'US';
@@ -297,6 +340,20 @@ function evaluateUsEntityStack(
     bankingAdjustedName = stack.name.replace('Airwallex', 'Mercury/Wise');
   }
 
+  let eligible = jurisdiction.usLlcViaFormationSupported;
+  let ineligibleReason: string | undefined;
+  if (!eligible) {
+    ineligibleReason = `US LLC formation path unavailable for ${jurisdiction.name}.`;
+  } else if (input.requirePayPalSubscriptions) {
+    eligible = false;
+    ineligibleReason =
+      'Filtered: Standard Stripe + US LLC stack does not migrate Lemon Squeezy PayPal subscriptions natively.';
+  } else if (input.requireLicenseKeys) {
+    eligible = false;
+    ineligibleReason =
+      'Filtered: Requires separate third-party license key provider (not native to Stripe Direct).';
+  }
+
   return {
     id: stack.id,
     vendorId: stack.vendorId,
@@ -305,8 +362,13 @@ function evaluateUsEntityStack(
     shortName: stack.shortName,
     category: 'us_entity_stack',
     status: 'active',
-    eligible: jurisdiction.usLlcViaFormationSupported,
+    established: true,
+    eligible,
+    ineligibleReason,
     globalTaxHandled: false,
+    supportsPayPalSubscriptions: false,
+    supportsLicenseKeys: false,
+    supportsBuiltInAffiliates: false,
     monthlyTxCount: round2(txCount),
     monthlyFeeTotalUSD: round2(monthlyOperationalFees + year2EntityCost / 12),
     year1TotalCostUSD: round2(year1TotalCostUSD),
@@ -325,8 +387,10 @@ function evaluateUsEntityStack(
       payoutFxLossUSD: round2(payoutFxLossUSD),
       refundRetentionLossUSD: round2(refundRetentionLossUSD),
       selfManagedTaxComplianceMonthlyUSD: round2(selfManagedTaxMonthly),
+      affiliateSoftwareMonthlyUSD: round2(affiliateSoftwareMonthlyUSD),
       entityFormationOrRenewal24mUSD: round2(year1EntityCost + year2EntityCost),
       atlasCreditsApplied24mUSD: round2(atlasCreditsApplied),
+      promoDiscount24mUSD: 0,
     },
     notes: stack.notes,
   };
@@ -376,9 +440,10 @@ export function evaluateBillingScenario(input: BillingScenarioInput): BillingRou
       .filter((e) => e.eligible)
       .sort((a, b) => a.total24mCostUSD - b.total24mCostUSD);
 
-    const pointEntities = US_ENTITY_STACKS.map((s) =>
+    const pointEntitiesAll = US_ENTITY_STACKS.map((s) =>
       evaluateUsEntityStack(s, pointInput, jurisdiction),
-    )
+    );
+    const pointEntities = pointEntitiesAll
       .filter((e) => e.eligible)
       .sort((a, b) => a.total24mCostUSD - b.total24mCostUSD);
 
@@ -388,8 +453,10 @@ export function evaluateBillingScenario(input: BillingScenarioInput): BillingRou
       jurisdiction,
     );
 
-    const topMor = pointMors[0];
-    const topEnt = pointEntities[0];
+    const topMor = pointMors[0] ?? pointLs;
+    const topEnt =
+      pointEntities[0] ??
+      [...pointEntitiesAll].sort((a, b) => a.total24mCostUSD - b.total24mCostUSD)[0];
 
     return {
       mrrUSD: checkpointMrr,
@@ -402,12 +469,18 @@ export function evaluateBillingScenario(input: BillingScenarioInput): BillingRou
       bestEntityTakeRate24mPct: topEnt.effectiveTakeRate24mPct,
       bestEntity24mCostUSD: topEnt.total24mCostUSD,
       legacyLsTakeRate24mPct: pointLs.effectiveTakeRate24mPct,
-      entitySaves24mUSD: round2(topMor.total24mCostUSD - topEnt.total24mCostUSD),
+      entitySaves24mUSD:
+        pointEntities.length > 0 && pointMors.length > 0
+          ? round2(topMor.total24mCostUSD - topEnt.total24mCostUSD)
+          : -999999,
     };
   });
 
   // Estimate crossover MRR where best US Entity stack beats best MoR (excluding Atlas year-1 distortion check: verify sustained or Year-1)
-  const crossoverPoint = breakEvenCurve.find((pt) => pt.entitySaves24mUSD > 0);
+  const crossoverPoint =
+    eligibleEntities.length > 0
+      ? breakEvenCurve.find((pt) => pt.entitySaves24mUSD > 0)
+      : undefined;
   const entityBreakEvenMrrUSD = crossoverPoint ? crossoverPoint.mrrUSD : null;
 
   const annualSavingsVsLemonSqueezyUSD = round2(
@@ -416,6 +489,13 @@ export function evaluateBillingScenario(input: BillingScenarioInput): BillingRou
   const morVsEntity24mDeltaUSD = round2(
     bestUsEntityStack.total24mCostUSD - bestMor.total24mCostUSD,
   );
+  const isLocalPayoutMode = input.payoutCurrencyMode === 'local' && jurisdiction.currency !== 'USD';
+  const usdTreasurySavings24mUSD = isLocalPayoutMode
+    ? Math.max(
+        0,
+        round2(winner.breakdown.payoutFxLossUSD * 24 - input.monthlyRevenueUSD * 24 * 0.003),
+      )
+    : 0;
 
   return {
     input,
@@ -432,5 +512,6 @@ export function evaluateBillingScenario(input: BillingScenarioInput): BillingRou
     entityBreakEvenMrrUSD,
     annualSavingsVsLemonSqueezyUSD,
     morVsEntity24mDeltaUSD,
+    usdTreasurySavings24mUSD,
   };
 }

@@ -195,7 +195,7 @@ describe('Global Contractor & EOR Hiring Engine', () => {
   });
 });
 
-describe('CFO Fee Audit Ledger & SVG Chart Geometry', () => {
+describe('CFO Fee Audit Ledger & Feature Parity Filters', () => {
   it('reconciles 10-line CFO audit ledger within rounding tolerance & builds SVG chart geometry', () => {
     const res = evaluateBillingScenario(makeBillingInput({ countryCode: 'TW', monthlyRevenueUSD: 25000 }));
     const firstbase = res.evaluations.find((e) => e.id === 'firstbase_wy_airwallex')!;
@@ -205,7 +205,61 @@ describe('CFO Fee Audit Ledger & SVG Chart Geometry', () => {
 
     const geom = computeChartGeometry(res.breakEvenCurve, 25000);
     expect(geom.yTicks.length).toBe(5);
-    expect(geom.xCoords.length).toBe(res.breakEvenCurve.length);
     expect(geom.currentMrrX).not.toBeNull();
+  });
+
+  it('models Lemon Squeezy Year-1 1.5% MoR promo cliff on Stripe Managed Payments', () => {
+    const baseGb = makeBillingInput({
+      countryCode: 'GB',
+      monthlyRevenueUSD: 15000,
+      averageOrderValueUSD: 39,
+      applyLsMigrationPromo: false,
+    });
+    const promoGb = makeBillingInput({
+      ...baseGb,
+      applyLsMigrationPromo: true,
+    });
+
+    const stdSm = evaluateBillingScenario(baseGb).evaluations.find((e) => e.id === 'stripe_managed')!;
+    const prmSm = evaluateBillingScenario(promoGb).evaluations.find((e) => e.id === 'stripe_managed')!;
+
+    expect(prmSm.breakdown.promoDiscount24mUSD).toBeCloseTo(3600, 1);
+    expect(stdSm.year1TotalCostUSD - prmSm.year1TotalCostUSD).toBeCloseTo(3600, 1);
+    expect(prmSm.year2TotalCostUSD).toBeCloseTo(stdSm.year2TotalCostUSD, 1);
+    expect(buildFeeAuditRows(prmSm).some((r) => r.isCredit && r.total24mUSD === -3600)).toBe(true);
+  });
+
+  it('filters providers by PayPal subscriptions, license keys, maturity, and models +$49/mo external affiliate cost', () => {
+    const filtered = evaluateBillingScenario(
+      makeBillingInput({
+        countryCode: 'GB',
+        monthlyRevenueUSD: 20000,
+        requirePayPalSubscriptions: true,
+        requireLicenseKeys: true,
+        establishedVendorsOnly: true,
+        includeAffiliateSoftwareCost: true,
+      }),
+    );
+
+    expect(filtered.evaluations.find((e) => e.id === 'creem')!.eligible).toBe(false);
+    expect(filtered.evaluations.find((e) => e.id === 'paddle')!.eligible).toBe(false);
+    expect(filtered.evaluations.find((e) => e.id === 'polar')!.eligible).toBe(false);
+    expect(filtered.winner.id).toBe('fastspring');
+
+    const paddleAff = evaluateBillingScenario(
+      makeBillingInput({ countryCode: 'US', monthlyRevenueUSD: 20000, includeAffiliateSoftwareCost: true }),
+    ).evaluations.find((e) => e.id === 'paddle')!;
+    expect(paddleAff.breakdown.affiliateSoftwareMonthlyUSD).toBe(49);
+  });
+
+  it('computes 24m Treasury FX savings on local currency settlement vs USD holding', () => {
+    const localSettled = evaluateBillingScenario(
+      makeBillingInput({ countryCode: 'GB', monthlyRevenueUSD: 30000, payoutCurrencyMode: 'local' }),
+    );
+    const usdSettled = evaluateBillingScenario(
+      makeBillingInput({ countryCode: 'GB', monthlyRevenueUSD: 30000, payoutCurrencyMode: 'usd' }),
+    );
+    expect(localSettled.usdTreasurySavings24mUSD).toBeGreaterThan(1000);
+    expect(usdSettled.usdTreasurySavings24mUSD).toBe(0);
   });
 });

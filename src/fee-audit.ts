@@ -28,6 +28,7 @@ export function buildFeeAuditRows(ev: BillingRouteEvaluation): AuditLedgerRow[] 
   pushMonthly('Payout Rail & Local FX Spread', b.payoutFxLossUSD);
   pushMonthly('Non-Refundable Refund Drag', b.refundRetentionLossUSD);
   pushMonthly('Self-Managed VAT Compliance', b.selfManagedTaxComplianceMonthlyUSD);
+  pushMonthly('External Affiliate SaaS (Tolt/Rewardful)', b.affiliateSoftwareMonthlyUSD);
 
   if (b.entityFormationOrRenewal24mUSD > 0) {
     rows.push({
@@ -40,6 +41,14 @@ export function buildFeeAuditRows(ev: BillingRouteEvaluation): AuditLedgerRow[] 
     rows.push({
       label: 'Year-1 Stripe Fee Credits Applied',
       total24mUSD: -Math.round(b.atlasCreditsApplied24mUSD),
+      isCredit: true,
+    });
+  }
+
+  if (b.promoDiscount24mUSD > 0) {
+    rows.push({
+      label: 'LS Migration Yr-1 Promo (-2.0% MoR)',
+      total24mUSD: -Math.round(b.promoDiscount24mUSD),
       isCredit: true,
     });
   }
