@@ -166,7 +166,7 @@
       "stripeManagedSupported": false,
       "morSupported": true,
       "usLlcViaFormationSupported": true,
-      "airwallexSupported": false,
+      "airwallexSupported": true,
       "wiseBusinessSupported": true,
       "taxNote": "Stripe Managed Payments is unavailable in Brazil and local Stripe BRL export mechanics carry IOF/FX friction; US LLC + Mercury/Wise or global MoR (Paddle/Polar/Dodo) is heavily favored."
     },

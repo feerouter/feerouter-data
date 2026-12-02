@@ -24,7 +24,7 @@
       "payoutFixedUSD": 0,
       "payoutMonthlyActiveFeeUSD": 0,
       "payoutVariablePct": 0,
-      "refundFeePolicy": "retains_fixed",
+      "refundFeePolicy": "retains_full",
       "chargebackFeeUSD": 15,
       "notes": "5% + $0.50 flat MoR rate includes international cards & global VAT/sales tax. Local ACH (USD) and SEPA (EUR) payouts are $0; SWIFT wires cost $15; non-balance FX markup up to 1.5%."
     },

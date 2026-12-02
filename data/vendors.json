@@ -76,7 +76,7 @@
       "id": "stripe_managed",
       "name": "Stripe Managed Payments (MoR)",
       "category": "billing_mor",
-      "officialUrl": "https://stripe.com/payments/managed-payments",
+      "officialUrl": "https://docs.stripe.com/payments/managed-payments",
       "pricingUrl": "https://stripe.com/pricing",
       "expectedTokens": [
         "Stripe"
