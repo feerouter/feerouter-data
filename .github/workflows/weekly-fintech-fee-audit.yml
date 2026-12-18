@@ -1,0 +1,31 @@
+name: Weekly B2B Fintech Pricing & Engine Integrity Audit
+
+on:
+  schedule:
+    - cron: '17 3 * * 1' # Every Monday 03:17 UTC
+  workflow_dispatch:
+
+jobs:
+  audit-feeledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run financial engine Vitest suite
+        run: npm test
+
+      - name: Run offline schema validation & live pricing check
+        run: |
+          npm run audit:pricing
+          npm run audit:pricing:live

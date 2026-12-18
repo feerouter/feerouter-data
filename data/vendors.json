@@ -9,7 +9,7 @@
       "pricingUrl": "https://www.paddle.com/pricing",
       "expectedTokens": [
         "5%",
-        "$0.50"
+        "50¢"
       ],
       "lastVerifiedAt": "2026-12-02"
     },
@@ -20,7 +20,7 @@
       "officialUrl": "https://polar.sh/",
       "pricingUrl": "https://polar.sh/docs/merchant-of-record/fees",
       "expectedTokens": [
-        "$0.40",
+        "40¢",
         "Polar"
       ],
       "lastVerifiedAt": "2026-12-02"
@@ -45,7 +45,7 @@
       "pricingUrl": "https://dodopayments.com/pricing",
       "expectedTokens": [
         "4%",
-        "0.40"
+        "40¢"
       ],
       "lastVerifiedAt": "2026-12-02"
     },
